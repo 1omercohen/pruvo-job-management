@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.js.map
+
+.env
+!.env.example
+!.env.test
+
+*.log
+.DS_Store

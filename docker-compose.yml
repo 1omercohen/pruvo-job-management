@@ -1,0 +1,22 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pruvo-postgres
+    environment:
+      POSTGRES_USER: pruvo
+      POSTGRES_PASSWORD: pruvo_secret
+      POSTGRES_DB: pruvo_jobs
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U pruvo -d pruvo_jobs']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

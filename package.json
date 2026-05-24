@@ -1,0 +1,40 @@
+{
+  "name": "pruvo-job-service",
+  "version": "1.0.0",
+  "description": "Async job processing service with PostgreSQL SKIP LOCKED queue",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "dev": "ts-node --project tsconfig.json src/server.ts",
+    "start": "node dist/server.js",
+    "test": "ENV_FILE=.env.test jest",
+    "test:unit": "ENV_FILE=.env.test jest --testPathPattern=tests/unit",
+    "test:integration": "ENV_FILE=.env.test jest --testPathPattern=tests/integration --runInBand",
+    "migrate": "ts-node --project tsconfig.json src/db/migrate.ts",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/sensible": "^5.6.0",
+    "fastify": "^4.28.1",
+    "pg": "^8.13.1",
+    "pino": "^9.5.0",
+    "prom-client": "^15.1.3",
+    "uuid": "^11.0.3",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "@types/supertest": "^6.0.2",
+    "@types/uuid": "^10.0.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
